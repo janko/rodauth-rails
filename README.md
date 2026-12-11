@@ -158,7 +158,7 @@ authentication experience, and the forms use [Bootstrap] markup.
 
 ### Current account
 
-The Rodauth object defines a `#rails_account` method, which returns a model
+The Rodauth object defines a `#rails_account` method, which returns a memoized model
 instance of the currently logged in account. You can create a helper method for
 easy access from controllers and views:
 
