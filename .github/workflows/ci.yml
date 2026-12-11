@@ -53,10 +53,6 @@ jobs:
           - ruby: "jruby-10.1"
             rails: "8.0"
           - ruby: "jruby-10.1"
-            rails: "7.2"
-          - ruby: "jruby-10.1"
-            rails: "7.1"
-          - ruby: "jruby-10.1"
             rails: "5.2"
     continue-on-error: ${{ matrix.rails == 'main' }}
     env:
