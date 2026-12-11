@@ -44,6 +44,10 @@ class RodauthMain < Rodauth::Rails::Auth
 <% end -%>
 <% end -%>
 
+    # Use the host from `config.action_mailer.default_url_options` in email
+    # links, as the request host can be spoofed via request headers.
+    domain { rails_url_options.fetch(:host) }
+
     # The secret key used for hashing public-facing tokens for various features.
     # Defaults to Rails `secret_key_base`, but you can use your own secret key.
     # hmac_secret "<%= SecureRandom.hex(64) %>"

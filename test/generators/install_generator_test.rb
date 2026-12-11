@@ -52,6 +52,7 @@ class InstallGeneratorTest < Rails::Generators::TestCase
     assert_file "app/misc/rodauth_main.rb", /configure do/
     assert_file "app/misc/rodauth_main.rb", /:login, :logout, :remember,$/
     assert_file "app/misc/rodauth_main.rb", /hmac_secret "[a-z0-9]{128}"/
+    assert_file "app/misc/rodauth_main.rb", /domain \{ rails_url_options\.fetch\(:host\) \}/
     assert_file "app/misc/rodauth_main.rb", /rails_controller { RodauthController }/
     assert_file "app/misc/rodauth_main.rb", /flash_notice_key/
     assert_file "app/misc/rodauth_main.rb", /Remember Feature/

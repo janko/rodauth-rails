@@ -22,6 +22,17 @@ class InternalRequestTest < UnitTest
     assert_match %r{http://foobar\.com}, email.body.to_s
   end
 
+  test "warns when domain is not configured" do
+    _, stderr = capture_io { Rodauth::Rails.lib(render: false) { enable :reset_password } }
+    assert_match "The Rodauth 'domain' configuration method was not used", stderr
+
+    _, stderr = capture_io { Rodauth::Rails.lib(render: false) { enable :reset_password; domain "example.com" } }
+    refute_match "'domain' configuration method", stderr
+
+    _, stderr = capture_io { Rodauth::Rails.lib(render: false) { enable :login; already_logged_in { redirect "/" } } }
+    refute_match "'domain' configuration method", stderr
+  end
+
   test "missing Action Mailer default URL options" do
     ActionMailer::Base.default_url_options = {}
     assert_equal "/create-account", RodauthApp.rodauth.create_account_path

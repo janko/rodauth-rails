@@ -6,6 +6,9 @@ class RodauthMain < Rodauth::Rails::Auth
       :close_account, :lockout, :recovery_codes, :internal_request,
       :path_class_methods
 
+    # keep falling back to the request host (which is tested), while silencing the warning
+    domain { super() }
+
     rails_controller { RodauthController }
 
     before_rodauth do

@@ -30,6 +30,18 @@ module Rodauth
           @rails_url_options ||= _rails_url_options
         end
 
+        def post_configure
+          super
+
+          # Our #domain override (needed when there is no request host) changes
+          # the method owner, which hides Rodauth's require_domain warning. So
+          # we replicate the warning here, because within a request #domain
+          # still falls back to the request host, which can be spoofed.
+          if rails_require_domain? && method(:domain).owner == Rodauth::Rails::Feature::InternalRequest
+            missing_recommended_configuration("The Rodauth 'domain' configuration method was not used. This can potentially leave the application vulnerable to requests that use malicious or invalid domains.")
+          end
+        end
+
         private
 
         def rails_controller_around
@@ -51,6 +63,14 @@ module Rodauth
         # or the request doesn't exist such as with path_class_methods feature.
         def missing_host?
           internal_request? && (request.host.nil? || request.host == INVALID_DOMAIN) || scope.nil?
+        end
+
+        # The rails feature always loads email_base (and thus require_domain),
+        # so we check whether any other enabled feature actually needs it.
+        def rails_require_domain?
+          (features - [:rails, :email_base]).any? do |name|
+            (Rodauth::FEATURES[name].dependencies & [:email_base, :require_domain]).any?
+          end
         end
 
         def rails_url_options!

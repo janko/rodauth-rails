@@ -308,6 +308,22 @@ $ rails generate rodauth:views webauthn two_factor_base --name admin
 
 ## Mailer
 
+By default, links in Rodauth's emails are built using the request host, which
+can be spoofed via `Host`, `X-Forwarded-Host` or `Forwarded` headers. To prevent
+attackers from obtaining reset password and other email tokens, the generated
+configuration sets Rodauth's `domain` to the host from Action Mailer's default URL
+options. If your app was generated with an older rodauth-rails version, you
+should configure it as well:
+
+```rb
+# app/misc/rodauth_main.rb
+class RodauthMain < Rodauth::Rails::Auth
+  configure do
+    domain { rails_url_options.fetch(:host) } # config.action_mailer.default_url_options[:host]
+  end
+end
+```
+
 When you're ready to modify the default email templates and safely deliver them
 in a background job, you can run the following command to generate the mailer
 integration:

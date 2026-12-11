@@ -10,6 +10,7 @@ class RodauthApp < Rodauth::Rails::App
     already_logged_in { redirect login_redirect }
     jwt_secret "secret"
     account_status_column :status
+    domain { super() }
   end
 
   configure(:json) do
@@ -19,6 +20,7 @@ class RodauthApp < Rodauth::Rails::App
     prefix "/json"
     already_logged_in { redirect login_redirect }
     account_status_column :status
+    domain { super() }
   end
 
   route do |r|
