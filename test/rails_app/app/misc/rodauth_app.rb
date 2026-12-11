@@ -8,7 +8,7 @@ class RodauthApp < Rodauth::Rails::App
     only_json? true
     prefix "/jwt"
     already_logged_in { redirect login_redirect }
-    jwt_secret "secret"
+    jwt_secret "a" * 32
     account_status_column :status
     domain { super() }
   end
