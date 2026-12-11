@@ -10,6 +10,7 @@ module Rodauth
     require "rodauth/rails/feature/render"
     require "rodauth/rails/feature/email" if defined?(ActionMailer)
     require "rodauth/rails/feature/instrumentation"
+    require "rodauth/rails/feature/url_options"
     require "rodauth/rails/feature/internal_request"
 
     include Rodauth::Rails::Feature::Base
@@ -18,6 +19,7 @@ module Rodauth
     include Rodauth::Rails::Feature::Render
     include Rodauth::Rails::Feature::Email if defined?(ActionMailer)
     include Rodauth::Rails::Feature::Instrumentation
+    include Rodauth::Rails::Feature::UrlOptions
     include Rodauth::Rails::Feature::InternalRequest
   end
 end
