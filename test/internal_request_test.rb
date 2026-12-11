@@ -46,6 +46,19 @@ class InternalRequestTest < UnitTest
     ActionMailer::Base.default_url_options = { host: "example.com", protocol: "https" }
   end
 
+  test "building base URL from Action Mailer default URL options" do
+    ActionMailer::Base.default_url_options = { host: "example.com", protocol: "https", port: 443, script_name: "/app" }
+    assert_equal "https://example.com/create-account", RodauthApp.rodauth.create_account_url
+
+    ActionMailer::Base.default_url_options = { host: "example.com", protocol: "https://", port: 3000 }
+    assert_equal "https://example.com:3000/create-account", RodauthApp.rodauth.create_account_url
+
+    ActionMailer::Base.default_url_options = { host: "example.com" }
+    assert_equal "http://example.com/create-account", RodauthApp.rodauth.create_account_url
+  ensure
+    ActionMailer::Base.default_url_options = { host: "example.com", protocol: "https" }
+  end
+
   test "internal request eval" do
     path = RodauthApp.rodauth.internal_request_eval { login_path }
     assert_equal "/login", path

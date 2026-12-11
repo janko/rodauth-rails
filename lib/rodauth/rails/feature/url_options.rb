@@ -17,12 +17,7 @@ module Rodauth
         def base_url
           return super unless missing_host? && domain && rails_url_options!
 
-          scheme = rails_url_options[:protocol] || "http"
-          port = rails_url_options[:port]
-
-          url = "#{scheme}://#{domain}"
-          url << ":#{port}" if port
-          url
+          ActionDispatch::Http::URL.full_url_for(**rails_url_options.slice(:protocol, :port), host: domain)
         end
 
         def rails_url_options
