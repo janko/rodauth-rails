@@ -15,7 +15,7 @@ module Rodauth
 
         # Render Rails CSRF tags in Rodauth templates.
         def csrf_tag(*)
-          rails_csrf_tag if rails_controller_csrf?
+          rails_csrf_tag if rails_controller_csrf? && rails_embed_csrf_token?
         end
 
         # Verify Rails' authenticity token.
@@ -57,6 +57,14 @@ module Rodauth
           if rails_controller_instance.respond_to?(:verify_request_for_forgery_protection, true)
             rails_controller_instance.send(:verify_request_for_forgery_protection)
           end
+        end
+
+        # On Rails 8.2+, authenticity tokens aren't embedded into forms when
+        # using header-only CSRF verification, so we do the same.
+        def rails_embed_csrf_token?
+          return true unless rails_controller_instance.respond_to?(:using_header_only_for_forgery_protection?, true)
+
+          !rails_controller_instance.send(:using_header_only_for_forgery_protection?)
         end
 
         # Hidden tag with Rails CSRF token inserted into Rodauth templates.
