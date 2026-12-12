@@ -89,8 +89,9 @@ class RodauthMain < Rodauth::Rails::Auth
     # Store password hash in a column instead of a separate table.
     account_password_hash_column :password_hash
 
-    # Set password when creating account instead of when verifying.
-    verify_account_set_password? false
+    # Set password when creating account instead of when verifying
+    # (already the case when verify_account_grace_period is enabled).
+    # verify_account_set_password? false
 
     # Change some default param keys.
     login_param "email"
