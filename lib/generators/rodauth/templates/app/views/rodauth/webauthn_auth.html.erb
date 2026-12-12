@@ -3,7 +3,7 @@
 <%= form_with url: rodauth.webauthn_auth_form_path, method: :post, id: "webauthn-auth-form", data: { credential_options: cred.as_json.to_json, turbo: false } do |form| %>
   <%= form.hidden_field rodauth.login_param, value: params[rodauth.login_param] %>
   <%= form.hidden_field rodauth.webauthn_auth_challenge_param, value: cred.challenge %>
-  <%= form.hidden_field rodauth.webauthn_auth_challenge_hmac_param, value: rodauth.compute_hmac(cred.challenge) %>
+  <%= form.hidden_field rodauth.webauthn_auth_challenge_hmac_param, value: rodauth.webauthn_credential_challenge_hmac(cred.challenge) %>
   <%= form.text_field rodauth.webauthn_auth_param, value: "", id: "webauthn-auth", class: "d-none", aria: { hidden: "true" } %>
   <div id="webauthn-auth-button">
     <div class="form-group mb-3">
@@ -12,4 +12,4 @@
   </div>
 <% end %>
 
-<%= javascript_include_tag rodauth.webauthn_auth_js_path, extname: false %>
+<%= javascript_include_tag "#{rodauth.webauthn_js_host}#{rodauth.webauthn_auth_js_path}", extname: false %>

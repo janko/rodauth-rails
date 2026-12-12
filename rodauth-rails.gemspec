@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "railties", ">= 5.2"
-  spec.add_dependency "rodauth", "~> 2.36"
+  spec.add_dependency "rodauth", "~> 2.51"
   spec.add_dependency "roda", "~> 3.76"
   spec.add_dependency "rodauth-model", "~> 0.2"
 
