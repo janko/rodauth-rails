@@ -37,3 +37,9 @@ end
 if RUBY_VERSION >= "4.0.0" && ["6.0", "6.1"].include?(rails_version)
   gem "benchmark"
 end
+
+if RUBY_VERSION >= "4.1.0"
+  gem "tsort" if rails_version < "7.1"
+  # json 3.0+ raises on the `quirks_mode` option these Rails versions pass
+  gem "json", "< 3" if rails_version < "7.2" || rails_version == "8.0"
+end
